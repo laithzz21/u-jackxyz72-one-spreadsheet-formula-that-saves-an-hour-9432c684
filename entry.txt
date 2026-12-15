@@ -1,0 +1,21 @@
+THE FORMULA (Excel 365 / Google Sheets)
+=FILTER(A2:A100,(A2:A100<>"")*ISNA(MATCH(A2:A100,C2:C100,0)))
+
+Paste it in E2. It spills every ID in column A that is missing from column C — no ticking rows off by hand.
+
+EXAMPLE
+A Invoices | C Paid | E Result (spills down)
+INV-101    | INV-102 | INV-101
+INV-102    | INV-104 | INV-103
+INV-103    | INV-105 |
+INV-104    |         |
+INV-102 and INV-104 are paid, so only INV-101 and INV-103 remain unpaid. INV-105 in C is ignored: it was never invoiced.
+
+WHEN TO USE IT
+Any reconciliation: invoices vs payments, orders vs shipments, stock list vs count, sign-ups vs attendees.
+
+ERROR CHECKLIST
+- #CALC! / #N/A result: nothing is missing — that is success, not failure.
+- Match missed: trailing spaces or text-vs-number IDs ("101" ≠ 101) never match; clean both columns first.
+- Duplicates in A appear twice in the result; wrap in UNIQUE(...) if you want each once.
+- IDs past row 100 are ignored; extend both ranges together.
